@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modern Earth Design</title>
+  <link rel="icon" type="image/x-icon" href="https://media.istockphoto.com/id/685881672/photo/south-america-3d-render-planet-earth-clouds.webp?a=1&b=1&s=612x612&w=0&k=20&c=0MDUxQN5SC6VZcLx5I4RJhLaozx_c1sVt6ew9I_cP8c=">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+  <style>
+    body {
+      background: radial-gradient(circle at 20% 30%, #051937, #00224e 60%, #02111a);
+      color: #f5f9fc;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+    }
+    .navbar {
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(10px);
+    }
+    .wave {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 200%;
+      height: 180px;
+      background: rgba(0, 255, 255, 0.1);
+      border-radius: 100% 50%;
+      transform: translateX(-25%) rotate(0deg);
+      animation: wave 10s infinite linear;
+      z-index: 0;
+    }
+    .wave:nth-child(2) {
+      background: rgba(0, 255, 255, 0.15);
+      animation-delay: -5s;
+      height: 200px;
+    }
+    @keyframes wave {
+      0% { transform: translateX(-25%) rotate(0deg); }
+      100% { transform: translateX(-25%) rotate(360deg); }
+    }
+    .globe-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 3rem;
+      padding: 6rem 1rem 8rem;
+      position: relative;
+      z-index: 1;
+    }
+    .globe {
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #45caff 0%, #0f62fe 40%, #001f3f 100%);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 60px rgba(0, 255, 255, 0.3), 0 0 80px rgba(45, 212, 191, 0.2);
+    }
+    .globe::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: url('https://upload.wikimedia.org/wikipedia/commons/2/2c/BlueMarble-2001-2002.jpg') center/cover no-repeat;
+      opacity: 0.7;
+      mix-blend-mode: overlay;
+    }
+    .globe::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, .2), transparent 70%);
+      animation: rotate 25s linear infinite;
+    }
+    @keyframes rotate {
+      from { transform: rotate(0); }
+      to { transform: rotate(360deg); }
+    }
+    .feature {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 1.25rem;
+      border-radius: 1rem;
+      transition: all .4s ease;
+    }
+    .feature:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    }
+    footer {
+      padding: 3rem 0;
+      color: #aaa;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-info" href="#"><i class="fa-solid fa-earth-americas me-2"></i>EarthMotion</a>
+      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="btn btn-outline-info ms-3" href="#">Get Started</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="container-fluid text-center text-light position-relative" style="padding-top:120px">
+    <div class="globe-wrap">
+      <div data-aos="zoom-in">
+        <div class="globe" id="globe"></div>
+      </div>
+      <div data-aos="fade-left">
+        <h1 class="fw-bold mb-3">Experience the World in Motion</h1>
+        <p class="lead text-secondary mb-4">An elegant, interactive Earth animation built with HTML, CSS, Bootstrap, FontAwesome, and AOS animations — now with animated waves for a flowing effect.</p>
+        <a href="#features" class="btn btn-info btn-lg text-dark fw-semibold shadow">Explore Features <i class="fa-solid fa-arrow-right ms-2"></i></a>
+      </div>
+    </div>
+    <div class="wave"></div>
+    <div class="wave"></div>
+  </section>
+
+  <section id="features" class="container py-5">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <h2 class="fw-bold text-info">Core Features</h2>
+      <p class="text-secondary">Simple. Lightweight. Beautiful.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="feature h-100">
+          <h5><i class="fa-solid fa-globe me-2 text-info"></i> Interactive Globe</h5>
+          <p class="small mb-0">Rotate the animated globe to explore Earth in style.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="feature h-100">
+          <h5><i class="fa-solid fa-bolt me-2 text-info"></i> Lightweight Code</h5>
+          <p class="small mb-0">Built purely with CSS and JS — no heavy libraries.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+        <div class="feature h-100">
+          <h5><i class="fa-solid fa-wand-magic-sparkles me-2 text-info"></i> Smooth Animations</h5>
+          <p class="small mb-0">AOS-powered transitions bring modern flair to every section.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="container py-5">
+    <div class="row align-items-center">
+      <div class="col-md-6" data-aos="fade-right">
+        <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=800&q=60" class="img-fluid rounded-4 shadow" alt="Earth view">
+      </div>
+      <div class="col-md-6" data-aos="fade-left">
+        <h3 class="fw-bold text-info">About the Project</h3>
+        <p class="text-secondary">This interactive globe design is ideal for landing pages, portfolios, or tech showcases. You can easily extend it with APIs for real-time weather, data visualization, or 3D maps.</p>
+        <ul class="text-secondary small">
+          <li>Responsive layout using Bootstrap 5</li>
+          <li>FontAwesome icons for elegant visuals</li>
+          <li>Easy integration with AOS for scroll animations</li>
+          <li>Dynamic waves for added movement and visual depth</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="mt-5 position-relative">
+    <small>Made with <i class="fa-solid fa-heart text-danger"></i> using Bootstrap, AOS, and FontAwesome.</small>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true });
+  </script>
+</body>
+</html>
